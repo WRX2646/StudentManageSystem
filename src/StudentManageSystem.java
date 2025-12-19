@@ -3,12 +3,14 @@ import java.util.ArrayList;
 
 public class StudentManageSystem {
     static String choice;    //use choice to switch in the 3 modes(register,login and quit
+    static String confirm;    //to confirm whether the users registered correctly
 
     public static void guide(){
         System.out.println("enter r to register an new account");
         System.out.println("press l to login");
         System.out.println("press q to quit");
     }// this method is used to guide the users how to control the system
+
     public static void main(String[] args){
         Scanner in = new Scanner(System.in);
         ArrayList<StudentAccount> students = new ArrayList<>();
@@ -29,8 +31,16 @@ public class StudentManageSystem {
                 if (!nameExist){               //avoid the same name
                     StudentAccount s = new StudentAccount(name, password, major, email);
                     students.add(s);
-                    s.printInformation();
                     System.out.println("register successfully!");
+                    System.out.println("please check your personal information:");
+                    s.printInformation();
+                    System.out.println("press n to register again,press any other key to continue");
+                    confirm = in.nextLine();
+                    if (confirm.equals("n")){
+                        confirm = null;
+                        students.remove(students.size()-1);
+                        continue;
+                    }
                 }
                 else {
                     System.out.println("Duplicate names! please try another name to avoid conflict");
