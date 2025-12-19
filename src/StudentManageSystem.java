@@ -15,7 +15,7 @@ public class StudentManageSystem {
         Scanner in = new Scanner(System.in);
         ArrayList<StudentAccount> students = new ArrayList<>();
         boolean execute = true;    //to determine whether to quit it or not
-        guide();
+
         choice = in.nextLine();      //to begin
         while (execute) {
             if (choice.equals("r")) {          //register
